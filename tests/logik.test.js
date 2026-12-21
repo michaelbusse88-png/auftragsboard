@@ -31,3 +31,7 @@ test('Fehlt ein Feld, entsteht kein Auftrag', () => {
     assert.equal(neuerAuftrag({ ...eingabe, [feld]: '   ' }), null, feld);
   }
 });
+
+test('Ohne Auftragstext wird die Eingabe abgelehnt', () => {
+  assert.equal(neuerAuftrag({ ...eingabe, titel: '' }), null);
+});
