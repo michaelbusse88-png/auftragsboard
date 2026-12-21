@@ -1,0 +1,16 @@
+:root{--text:#1d2b33;--leise:#55656e;--linie:#d5dde1;--grund:#f4f6f7;--akzent:#355a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:24px 20px}
+header{padding-bottom:0}
+h1{margin:0;font-size:28px}
+header p{margin:4px 0 0;color:var(--leise)}
+h2{font-size:20px;margin:0 0 12px}
+section{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:20px}
+.rahmen{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linie)}
+th{font-size:14px;color:var(--leise)}
+.zahl{text-align:right;font-variant-numeric:tabular-nums}
+.status{border:1px solid var(--akzent);color:var(--akzent);border-radius:20px;padding:2px 10px;font-size:14px}
+.frist-vorbei{color:#a3260f;font-weight:600}

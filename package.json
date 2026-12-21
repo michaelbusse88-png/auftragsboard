@@ -1,0 +1,1 @@
+{ "name": "auftragsboard", "private": true, "type": "module", "scripts": { "test": "node --test" } }
