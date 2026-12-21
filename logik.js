@@ -18,3 +18,10 @@ export function heute(jetzt = new Date()) {
 export function istUeberfaellig(auftrag, tag = heute()) {
   return auftrag.status !== 'erledigt' && auftrag.frist <= tag;
 }
+
+// Ergibt einen offenen Auftrag oder null, wenn ein Feld fehlt
+export function neuerAuftrag(eingabe) {
+  const [kunde, titel, frist, betrag] = ['kunde', 'titel', 'frist', 'betrag'].map(feld => (eingabe[feld] ?? '').trim());
+  if (!kunde || !titel || !frist || !betrag) return null;
+  return { kunde, titel, frist, status: 'offen', betrag: Number(betrag) };
+}

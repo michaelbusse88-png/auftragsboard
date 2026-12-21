@@ -1,4 +1,4 @@
-import { alsDatum, alsEuro, heute, istUeberfaellig } from './logik.js';
+import { alsDatum, alsEuro, heute, istUeberfaellig, neuerAuftrag } from './logik.js';
 
 // Erfundene Beispieldaten. Die Fristen rechnen ab heute, damit das Beispiel immer aktuell aussieht.
 const inTagen = anzahl => { const d = new Date(); d.setDate(d.getDate() + anzahl); return heute(d); };
@@ -32,3 +32,14 @@ function zeigen() {
 }
 
 zeigen();
+
+document.querySelector('#formular').addEventListener('submit', ereignis => {
+  ereignis.preventDefault();
+  const formular = ereignis.currentTarget;
+  const auftrag = neuerAuftrag(Object.fromEntries(new FormData(formular)));
+  document.querySelector('#hinweis').textContent = auftrag ? '' : 'Bitte alle vier Felder ausfüllen.';
+  if (!auftrag) return;
+  auftraege.push(auftrag);
+  zeigen();
+  formular.reset();
+});
